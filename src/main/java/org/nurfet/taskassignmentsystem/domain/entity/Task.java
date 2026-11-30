@@ -96,10 +96,6 @@ public class Task extends AuditableEntity {
         requiredSkills.add(skill);
     }
 
-    public void removeSkill(Skill skill) {
-        requiredSkills.remove(skill);
-    }
-
     public void assignTo(Developer developer) {
 
         if (status.isTerminal()) {

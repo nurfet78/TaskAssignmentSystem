@@ -55,9 +55,4 @@ public record AssignmentResult (
         return new AssignmentResult(taskId, developerId, email, MatchType.PARTIAL,
                 matching, total, taskCount, message);
     }
-
-    @Schema(description = "Признак успешного назначения (исполнитель определён)")
-    public boolean isSuccess() {
-        return assigneeId != null;
-    }
 }

@@ -76,7 +76,8 @@ public abstract class AbstractApiTest extends AbstractIntegrationTest {
     }
 
     protected ResponseSpec post(String uri, Object body, Object... vars) {
-        return client.post().uri(uri, vars).contentType(MediaType.APPLICATION_JSON).bodyValue(body).exchange();
+        return client.post().uri(uri, vars)
+		      .contentType(MediaType.APPLICATION_JSON).bodyValue(body).exchange();
     }
 
     protected ResponseSpec postEmpty(String uri, Object... vars) {
@@ -84,7 +85,9 @@ public abstract class AbstractApiTest extends AbstractIntegrationTest {
     }
 
     protected ResponseSpec put(String uri, Object body, Object... vars) {
-        return client.put().uri(uri, vars).contentType(MediaType.APPLICATION_JSON).bodyValue(body).exchange();
+        return client.put().uri(uri, vars)
+		        .contentType(MediaType.APPLICATION_JSON)
+		        .bodyValue(body).exchange();
     }
 
     protected ResponseSpec patch(String uri, Object body, Object... vars) {

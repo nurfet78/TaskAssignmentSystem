@@ -43,9 +43,4 @@ public enum TaskStatus {
     public boolean isDeletable() {
         return this == NEW || this == CANCELLED;
     }
-
-    public static final Set<TaskStatus> ACTIVE = Set.copyOf(
-            Arrays.stream(values())
-                    .filter(TaskStatus::isActive)
-                    .toList());
 }

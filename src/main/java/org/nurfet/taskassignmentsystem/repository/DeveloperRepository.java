@@ -2,8 +2,6 @@ package org.nurfet.taskassignmentsystem.repository;
 
 import jakarta.persistence.LockModeType;
 import org.nurfet.taskassignmentsystem.repository.projection.DeveloperMatchProjection;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Lock;

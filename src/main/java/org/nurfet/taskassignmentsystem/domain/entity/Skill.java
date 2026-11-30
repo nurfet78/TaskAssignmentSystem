@@ -44,14 +44,6 @@ public class Skill extends BaseEntity {
         }
     }
 
-    public void changeName(String name) {
-        this.name = Validate.notBlank(name, "name", 100);
-    }
-
-    public static String normalizeKey(String name) {
-        return name.strip().toLowerCase(Locale.ROOT);
-    }
-
     @Override
     public int hashCode() {
         return Objects.hashCode(getName());

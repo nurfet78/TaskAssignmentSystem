@@ -57,34 +57,8 @@ public class Developer extends AuditableEntity {
         skills.add(skill);
     }
 
-    public void activate() {
-        this.active = true;
-    }
-
-    public void deactivate() {
-        this.active = false;
-    }
-
-    public void removeSkill(Skill skill) {
-        skills.remove(skill);
-    }
-
-    public boolean hasSkill(Skill requiredSkill) {
-        return skills.contains(requiredSkill);
-    }
-
-    public boolean hasAllSkills(Set<Skill> requiredSkills) {
-        return skills.containsAll(requiredSkills);
-    }
-
     public boolean hasAnySkill(Set<Skill> requiredSkills) {
         return requiredSkills.stream().anyMatch(skills::contains);
-    }
-
-    public long countMatchingSkills(Set<Skill> requiredSkills) {
-        return requiredSkills.stream()
-                .filter(skills::contains)
-                .count();
     }
 
     public void update(String firstName, String lastName, Boolean active) {
