@@ -10,7 +10,7 @@ services:
     ports:
       - "8888:8888"
     environment:
-      SPRING_PROFILES_ACTIVE: prod
+      SPRING_PROFILES_ACTIVE: dev
       DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-taskdb}
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
@@ -20,6 +20,17 @@ services:
     depends_on:
       db:
         condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: task-assignment-frontend
+    restart: ${RESTART_POLICY:-no}
+    ports:
+      - "5173:8080"
+    depends_on:
+      - app
 
   db:
     image: postgres:${POSTGRES_VERSION:-18}
@@ -38,7 +49,7 @@ services:
       - pg_data:/var/lib/postgresql
     shm_size: 128m
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-taskdb}"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-postgres} -d $${POSTGRES_DB:-taskdb}"]
       interval: 10s
       timeout: 5s
       retries: 5
